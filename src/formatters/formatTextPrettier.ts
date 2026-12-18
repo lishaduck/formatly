@@ -40,13 +40,17 @@ export const formatTextPrettier: FormatterTextRunner = async (options) => {
 	const prettier = requirePrettier(options.cwd);
 
 	if (!prettier) {
-		return await runPackageFormatterTextCommand(
+		const result = await runPackageFormatterTextCommand(
 			{
 				args: (filePath) => ["--stdin-filepath", filePath],
 				command: "prettier",
 			},
 			options,
 		);
+
+		return result.error?.message.includes("No parser could be inferred")
+			? { formatted: options.text, unsupported: true }
+			: result;
 	}
 
 	const { filePath, text } = options;
@@ -85,9 +89,7 @@ export const formatTextPrettier: FormatterTextRunner = async (options) => {
 			).inferredParser;
 
 		if (!parser) {
-			return {
-				error: new Error(`No parser could be inferred for file: ${filePath}`),
-			};
+			return { formatted: text, unsupported: true };
 		}
 
 		return {

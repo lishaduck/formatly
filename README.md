@@ -124,6 +124,7 @@ Resolves with a `FormatReport`, which is one of:
   - `formatted: string`: the formatted text
   - `formatter: Formatter`: as resolved by [`resolveFormatter`](#resolveformatter)
   - `ran: true`
+  - `unsupported: true` _(optional)_: set when the formatter doesn't support the file's type, such as Prettier without a plugin for it, in which case `formatted` is the original text
 
 Text is formatted by piping it through the formatter's CLI, so the formatter must be installed in the project.
 Prettier is instead run in memory using the project's own installed `prettier` package when it can be resolved from `cwd`.

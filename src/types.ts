@@ -185,6 +185,12 @@ export interface FormatTextResultError {
 export interface FormatTextResultFormatted {
 	error?: never;
 	formatted: string;
+
+	/**
+	 * Whether the formatter doesn't support the file's type, in which case
+	 * formatted is the original text.
+	 */
+	unsupported?: true;
 }
 
 export interface ResolveFormatterOptions {

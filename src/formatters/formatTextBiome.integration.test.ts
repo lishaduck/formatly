@@ -136,14 +136,14 @@ describe("formatTextBiome (integration)", () => {
 			expect(mockRunPackageFormatterTextCommand).not.toHaveBeenCalled();
 		});
 
-		it("resolves with an error when Biome can't format the file type", async () => {
+		it("resolves with the original text as unsupported when Biome can't format the file type", async () => {
 			const result = await formatTextBiome({
 				cwd: directory,
 				filePath: path.join(directory, "data.unknown"),
 				text,
 			});
 
-			expect(result.error?.message).toContain("data.unknown");
+			expect(result).toEqual({ formatted: text, unsupported: true });
 			expect(mockRunPackageFormatterTextCommand).not.toHaveBeenCalled();
 		});
 

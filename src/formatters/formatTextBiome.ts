@@ -21,7 +21,7 @@ interface BiomeApi {
 		openProject(path?: string): { projectKey: number };
 
 		/**
-		 * Private in the types, but how ignored files can be detected.
+		 * Private in the types, but how ignored and unsupported files can be detected.
 		 */
 		workspace?: {
 			fileFeatures?(params: {
@@ -103,8 +103,11 @@ async function createInProcessFormatter(
 			projectKey,
 		});
 
-		if (features?.featuresSupported.format === "ignored") {
-			return { formatted: text };
+		switch (features?.featuresSupported.format) {
+			case "fileNotSupported":
+				return { formatted: text, unsupported: true };
+			case "ignored":
+				return { formatted: text };
 		}
 
 		const { content, diagnostics } = biome.formatContent(projectKey, text, {
